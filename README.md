@@ -37,7 +37,8 @@ Cloudflare's `_headers` file configures the HTTP security headers on Pages. No W
 
 ## Branding
 Public branding: **Powered by Xsocium**. No ownership links or other brand credits in the public interface.
-Palette: deliberately conservative navy/teal. Exact reference palette values were not independently verified. Update the CSS custom properties in `css/style.css` if approved brand colors become available.
+The public header wordmark (`assets/xsocium-wordmark.svg`) and favicon (`favicon.svg`) are exact copies of the approved SVGs in the private `Xsocium/xsocium-brand` repository. SVG shape paths are unchanged. Web copies of these assets are publicly retrievable by visitors.
+The user-interface colors complement the official Xsocium navy/teal palette.
 
 ## Third-party license
 The locally bundled QR generator is based on Kazuhiko Arase's MIT-licensed QRCode for JavaScript, via `qrcode-terminal`. Its license and attributions are preserved in `vendor/QR-LICENSE.txt`.
