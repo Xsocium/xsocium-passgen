@@ -1,0 +1,29 @@
+name: PassGen preview verification
+on:
+  push:
+    branches: ['verification/passgen-preview-dc24161']
+permissions:
+  contents: read
+jobs:
+  verify-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch verification and pinned candidate
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin https://github.com/Xsocium/xsocium-passgen.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          git clone --no-checkout https://github.com/Xsocium/xsocium-passgen.git candidate
+          git -C candidate checkout --detach dc2416127c9e7dfbf4c1b3138354a3fc6e712a4e
+          test "$(git -C candidate rev-parse HEAD)" = "dc2416127c9e7dfbf4c1b3138354a3fc6e712a4e"
+      - name: Verify live HTTPS artifact boundary
+        run: node verification/preview-http.cjs
+      - name: Install integrity-locked browser test driver
+        run: npm ci --prefix candidate/ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Exercise actual Cloudflare preview browser
+        env:
+          NODE_PATH: ${{ github.workspace }}/candidate/ci/node_modules
+        run: node verification/preview-browser.cjs
