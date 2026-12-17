@@ -1,0 +1,33 @@
+name: PassGen corrected preview verification
+on:
+  push:
+    branches: ['verification/passgen-preview-42ba166']
+permissions:
+  contents: read
+jobs:
+  verify-corrected-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch verification harness and exact candidate
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin https://github.com/Xsocium/xsocium-passgen.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          git clone --no-checkout https://github.com/Xsocium/xsocium-passgen.git candidate
+          git -C candidate checkout --detach 42ba166bb3d2b5b73df8a66a5c1877361843ccf4
+          test "$(git -C candidate rev-parse HEAD)" = "42ba166bb3d2b5b73df8a66a5c1877361843ccf4"
+          test "$(git -C candidate rev-parse 'HEAD^{tree}')" = "ef57b77040b594fad0ca10536ce31c06943d6629"
+      - name: Verify live HTTPS artifact boundary and HTTP redirect
+        run: node verification/preview-http.cjs
+      - name: Build pinned candidate for fixture headers and install locked driver
+        run: |
+          node candidate/scripts/build-static.cjs
+          npm ci --prefix candidate/ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Run expanded regression suite against the actual corrected preview
+        env:
+          NODE_PATH: ${{ github.workspace }}/candidate/ci/node_modules
+          PASSGEN_PREVIEW_ORIGIN: https://69c09d28.xpassgen.pages.dev
+        run: node candidate/tests/browser-security.cjs
