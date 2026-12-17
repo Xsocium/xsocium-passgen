@@ -27,15 +27,27 @@ jobs:
           node --test tests/*.test.cjs
           node scripts/build-static.cjs
           node tests/static-security.cjs
-      - name: Install pinned browser test driver
+      - name: Install integrity-locked browser test driver
         run: |
-          mkdir -p "$RUNNER_TEMP/passgen-ci"
-          printf '{"name":"passgen-ci","version":"1.0.0","private":true,"dependencies":{"playwright-core":"1.66.0"}}\n' > "$RUNNER_TEMP/passgen-ci/package.json"
-          npm install --prefix "$RUNNER_TEMP/passgen-ci" --package-lock-only --ignore-scripts --no-audit --no-fund
-          node -e 'const p=require(process.argv[1]); console.log("PASSGEN_LOCK_JSON="+JSON.stringify(p))' "$RUNNER_TEMP/passgen-ci/package-lock.json"
-          npm install --prefix "$RUNNER_TEMP/passgen-ci" --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright-core@1.66.0
+          npm ci --prefix ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
           google-chrome --version
       - name: Browser privacy and lifecycle tests
         env:
-          NODE_PATH: ${{ runner.temp }}/passgen-ci/node_modules
+          NODE_PATH: ${{ github.workspace }}/ci/node_modules
         run: node tests/browser-security.cjs
+  live-baseline:
+    name: live-baseline (observation only)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/passgen-wp1-security-hardening'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public candidate
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin https://github.com/Xsocium/xsocium-passgen.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Read-only HTTPS baseline observation
+        run: node tests/live-baseline.cjs
