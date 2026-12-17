@@ -3,14 +3,14 @@
 A small, privacy-first browser utility. Vanilla HTML, CSS, and JavaScript; no backend, accounts, cookies, analytics, APIs or database.
 
 ## Features
-- Length 6–64 and Weak / Medium / Strong options, equivalent to the provided Python `passgen.py` rules.
-- Cryptographically secure Web Crypto random values, unbiased character selection and Fisher–Yates shuffle.
+- Length 16–64 (default 16); three character sets: letters, letters + digits, letters + digits + symbols. Internal legacy option identifiers remain unchanged. Length and character set determine the search space; labels are not strength guarantees.
+- Cryptographically secure Web Crypto random values, unbiased character selection and whole-candidate rejection for uniform sampling over valid strings. No insecure fallback; bounded retries fail closed.
 - Mask/reveal/copy password; opt-in QR creation and PNG download.
 - German default, English toggle, responsive design and keyboard-accessible controls.
 - Strict `connect-src 'none'` content security policy and exclusively local assets.
 
 ### QR security
-QR codes include **the password in plain text**. Reveal/download one only if you know how it will be shared and stored. Passwords and QR images are generated in memory; this application never uploads, stores or logs them. Clipboard contents are controlled by the user's browser/OS and may be retained by clipboard managers. Do not share screenshots.
+QR codes include **the password in plain text**. Reveal/download one only if you know how it will be shared and stored. Passwords and QR images are generated in browser memory; application code does not upload, persist or log them. Hiding or clearing a QR resets its canvas; clearing, regeneration and page exit discard the application reference and display. JavaScript cannot guarantee physical memory erasure. Downloaded files remain on the device until the user removes them. Clipboard contents are controlled by the user's browser/OS and may be retained by clipboard managers. Do not share screenshots.
 
 ### Usage
 Open `index.html` in a modern browser. For local HTTPS-equivalent development, serve the directory:
@@ -23,7 +23,7 @@ Visit http://localhost:8000. `navigator.clipboard` requires a secure context (lo
 
 ### Tests
 ```sh
-node --test tests/password.test.cjs
+node --test tests/*.test.cjs
 ```
 
 ### Deploy to Cloudflare Pages

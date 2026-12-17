@@ -42,27 +42,27 @@
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
             </button>
           </div>
-          <p id="password-help" class="helper" data-i18n="passwordHelp">Dein Passwort wird hier angezeigt und nirgends gespeichert.</p>
+          <p id="password-help" class="helper" data-i18n="passwordHelp">Dein Passwort wird nur im Browser verarbeitet. Zwischenablage, Downloads und Browser können Kopien behalten.</p>
 
           <div class="form-grid">
             <div class="form-field">
-              <label class="field-label" for="strength" data-i18n="strengthLabel">Passwort-Stärke</label>
+              <label class="field-label" for="strength" data-i18n="strengthLabel">Zeichensatz</label>
               <select id="strength">
-                <option value="Strong" data-i18n="strong">Stark</option>
-                <option value="Medium" data-i18n="medium">Mittel</option>
-                <option value="Weak" data-i18n="weak">Einfach</option>
+                <option value="Strong" data-i18n="strong">Buchstaben, Zahlen, Symbole</option>
+                <option value="Medium" data-i18n="medium">Buchstaben und Zahlen</option>
+                <option value="Weak" data-i18n="weak">Nur Buchstaben</option>
               </select>
             </div>
             <div class="form-field">
               <label class="field-label" for="length" data-i18n="lengthLabel">Zeichen-Länge</label>
               <div class="length-control">
                 <button id="length-minus" class="length-btn" type="button" aria-label="Länge reduzieren">−</button>
-                <input id="length" type="number" min="6" max="64" step="1" value="16" inputmode="numeric">
+                <input id="length" type="number" min="16" max="64" step="1" value="16" inputmode="numeric">
                 <button id="length-plus" class="length-btn" type="button" aria-label="Länge erhöhen">+</button>
               </div>
             </div>
           </div>
-          <div class="range-row"><span>6</span><input id="length-range" type="range" min="6" max="64" step="1" value="16" aria-label="Zeichen-Länge wählen"><span>64</span></div>
+          <div class="range-row"><span>16</span><input id="length-range" type="range" min="16" max="64" step="1" value="16" aria-label="Zeichen-Länge wählen"><span>64</span></div>
           <div class="actions"><button id="generate-btn" class="primary-btn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.65 5.65l2.12 2.12m8.46 8.46 2.12 2.12m0-12.7-2.12 2.12m-8.46 8.46-2.12 2.12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="generate">Passwort generieren</span></button><button id="clear-btn" class="secondary-btn" type="button" data-i18n="clear">Löschen</button></div>
         </section>
 
@@ -75,7 +75,7 @@
         </section>
       </div>
 
-      <div class="trust-strip"><div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><div><strong data-i18n="trustOneTitle">100 % lokal</strong><p data-i18n="trustOneText">Verarbeitung direkt im Browser</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong data-i18n="trustTwoTitle">Keine Speicherung</strong><p data-i18n="trustTwoText">Keine Accounts, keine Datenbank</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong data-i18n="trustThreeTitle">Kryptografisch sicher</strong><p data-i18n="trustThreeText">Web Crypto API statt Math.random()</p></div></div></div>
+      <div class="trust-strip"><div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><div><strong data-i18n="trustOneTitle">100 % lokal</strong><p data-i18n="trustOneText">Verarbeitung direkt im Browser</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong data-i18n="trustTwoTitle">Keine serverseitige Speicherung</strong><p data-i18n="trustTwoText">Keine Accounts, keine Datenbank</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong data-i18n="trustThreeTitle">Kryptografisch sicher</strong><p data-i18n="trustThreeText">Web Crypto API statt Math.random()</p></div></div></div>
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
     </main>
     <footer class="site-footer"><span>© 2026 <strong>Xsocium</strong> · <span data-i18n="footer">Ein unabhängiges, privates Web-Tool</span></span><span class="footer-right"><span class="footer-dot"></span><span data-i18n="powered">Powered by Xsocium</span></span></footer>

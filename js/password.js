@@ -1,4 +1,4 @@
-// Password generator based on the original passgen.py rules.
+// Password generator with uniform sampling over the accepted password set.
 // No network, storage, or server-side generation. Uses unbiased Web Crypto sampling.
 (function(global){
   'use strict';
@@ -8,32 +8,33 @@
   const DIGITS = '0123456789';
   const SYMBOLS = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
   const MAX_RANDOM = 0x100000000;
+  const MIN_LENGTH = 16;
+  const MAX_LENGTH = 64;
   function choice(chars){
     if (!global.crypto || typeof global.crypto.getRandomValues !== 'function') throw new Error('Secure random generation is unavailable');
     const limit = Math.floor(MAX_RANDOM / chars.length) * chars.length;
     const rand = new Uint32Array(1);
     let n;
-    do { global.crypto.getRandomValues(rand); n = rand[0]; } while(n >= limit);
-    return chars[n % chars.length];
-  }
-  function shuffle(chars){
-    for(let i=chars.length-1;i>0;i--){
-      const n=0x100000000;const limit=Math.floor(n/(i+1))*(i+1);
-      const rand=new Uint32Array(1);let j;
-      do {global.crypto.getRandomValues(rand);j=rand[0]}while(j>=limit);
-      j%=i+1;[chars[i],chars[j]]=[chars[j],chars[i]];
+    for(let attempt=0;attempt<128;attempt++){
+      global.crypto.getRandomValues(rand); n = rand[0];
+      if(n < limit) return chars[n % chars.length];
     }
+    throw new Error('Secure random sampling failed');
   }
+  // Independent uniform draws, conditioned on the requested character classes.
+  // Reject the whole candidate rather than inserting mandatory characters.
   function generatePassword(level='Strong', length=16){
-    if (!Number.isInteger(length) || length<6 || length>64) throw new RangeError('Password length must be an integer from 6 to 64');
-    let chars;const output=[];
-    if(level==='Weak'){chars=LETTERS;}
-    else if(level==='Medium'){chars=LETTERS + DIGITS;output.push(choice(LETTERS),choice(DIGITS));}
-    else if(level==='Strong'){chars=LETTERS+DIGITS+SYMBOLS;output.push(choice(LOWER),choice(UPPER),choice(DIGITS),choice(SYMBOLS));}
-    else throw new RangeError('Unknown strength level');
-    while(output.length<length) output.push(choice(chars));
-    shuffle(output);
-    return output.join('');
+    if (!Number.isInteger(length) || length<MIN_LENGTH || length>MAX_LENGTH) throw new RangeError('Password length must be an integer from 16 to 64');
+    let chars, required;
+    if(level==='Weak'){chars=LETTERS;required=[];}
+    else if(level==='Medium'){chars=LETTERS+DIGITS;required=[LETTERS,DIGITS];}
+    else if(level==='Strong'){chars=LETTERS+DIGITS+SYMBOLS;required=[LOWER,UPPER,DIGITS,SYMBOLS];}
+    else throw new RangeError('Unknown character set');
+    for(let attempt=0;attempt<128;attempt++){
+      const candidate=Array.from({length},()=>choice(chars)).join('');
+      if(required.every(group=>Array.from(candidate).some(c=>group.includes(c)))) return candidate;
+    }
+    throw new Error('Secure generation could not satisfy the requested character classes');
   }
-  global.XsociumPassword = Object.freeze({generatePassword, LOWER, UPPER, LETTERS, DIGITS, SYMBOLS});
+  global.XsociumPassword = Object.freeze({generatePassword, MIN_LENGTH, MAX_LENGTH, LOWER, UPPER, LETTERS, DIGITS, SYMBOLS});
 })(typeof window === 'undefined' ? globalThis : window);
