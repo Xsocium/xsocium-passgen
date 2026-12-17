@@ -18,10 +18,16 @@ const server=http.createServer((req,res)=>{
 (async()=>{
   let browser;
   try{
-    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-    const origin='http://127.0.0.1:'+server.address().port;
-    browser=await chromium.launch({channel:'chrome',headless:true});
+    const requestedPreview=process.env.PASSGEN_PREVIEW_ORIGIN;
+    // The optional live mode is limited to immutable deployment URLs of our Pages project.
+    // The ordinary required security CI job always uses the local fixture server.
+    if(requestedPreview&&!/^https:\/\/[a-f0-9]{8}\.xpassgen\.pages\.dev$/.test(requestedPreview))throw Error('Only a pinned PassGen preview origin is allowed');
+    if(!requestedPreview)await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    const origin=requestedPreview||('http://127.0.0.1:'+server.address().port);
+    browser=await chromium.launch({channel:'chrome',headless:true,ignoreDefaultArgs:['--disable-back-forward-cache']});
     const context=await browser.newContext({acceptDownloads:true});
+    await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+    await context.addInitScript(()=>window.addEventListener('pageshow',e=>{window.__passgenTestRestored=e.persisted}));
     const page=await context.newPage();
     const unexpected=[],errors=[];
     await context.route('**/*',route=>{
@@ -33,20 +39,88 @@ const server=http.createServer((req,res)=>{
     const res=await page.goto(origin);
     assert.equal(res.status(),200);
     assert.ok((await res.headerValue('content-security-policy')).includes("connect-src 'none'"));
+    assert.equal(await page.evaluate(()=>window.isSecureContext),true);
     const output=page.locator('#password-output');
     const canvas=page.locator('#qr-canvas');
     const blank=()=>canvas.evaluate(c=>!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(Boolean));
     await page.locator('#generate-btn').click();
     assert.ok(await output.evaluate(x=>x.value.length===16&&x.type==='password'));
+    await page.locator('#visibility-btn').click();
+    assert.ok(await output.evaluate(x=>x.type==='text'));
+    await page.locator('#visibility-btn').click();
+    assert.ok(await output.evaluate(x=>x.type==='password'));
+    // Actual clipboard operation in an isolated CI browser; compare only booleans.
+    await page.evaluate(()=>navigator.clipboard.writeText(''));
+    try{
+      await page.locator('#copy-btn').click();
+      await page.waitForFunction(()=>document.getElementById('status').textContent==='Passwort in die Zwischenablage kopiert.');
+      assert.ok(await page.evaluate(async()=>await navigator.clipboard.readText()===document.getElementById('password-output').value));
+    }finally{await page.evaluate(()=>navigator.clipboard.writeText(''));}
     await page.locator('#qr-toggle').click();
     assert.ok(await canvas.isVisible());
     assert.equal(await blank(),false);
+    // Inspect an actual downloaded PNG and decode its raster in the browser.
+    // The generated test secret and PNG bytes are never logged or published.
+    const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#download-btn').click()]);
+    try{
+      assert.equal(download.suggestedFilename(),'xsocium-password-qr.png');
+      const png=fs.readFileSync(await download.path());
+      assert.ok(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
+      assert.equal(png.readUInt32BE(16),512);assert.equal(png.readUInt32BE(20),512);
+      assert.ok(await page.evaluate(async bytes=>{
+        const image=await createImageBitmap(new Blob([Uint8Array.from(bytes)],{type:'image/png'}));
+        try{
+          const source=document.getElementById('qr-canvas'),copy=document.createElement('canvas');
+          copy.width=image.width;copy.height=image.height;
+          if(copy.width!==source.width||copy.height!==source.height)return false;
+          const ctx=copy.getContext('2d');ctx.drawImage(image,0,0);
+          const a=ctx.getImageData(0,0,copy.width,copy.height).data;
+          const b=source.getContext('2d').getImageData(0,0,source.width,source.height).data;
+          return a.length===b.length&&a.every((v,i)=>v===b[i]);
+        }finally{image.close()}
+      },Array.from(png)));
+    }finally{await download.delete();}
     await page.locator('#qr-toggle').click();
     assert.equal(await blank(),true);
     await page.locator('#qr-toggle').click();
+    // Intercept the delayed callback and detect synchronous object URL creation.
+    await page.evaluate(()=>{
+      const c=document.getElementById('qr-canvas');
+      c.toBlob=cb=>{window.__passgenTestQrCallback=cb};
+      window.__passgenTestCreate=URL.createObjectURL;
+      window.__passgenTestUrls=0;
+      URL.createObjectURL=(...args)=>{window.__passgenTestUrls++;return window.__passgenTestCreate.apply(URL,args)};
+    });
+    await page.locator('#download-btn').click();
+    assert.equal(await page.evaluate(()=>typeof window.__passgenTestQrCallback),'function');
     await page.locator('#clear-btn').click();
+    assert.equal(await page.evaluate(()=>{
+      try{window.__passgenTestQrCallback(new Blob(['fixed test'],{type:'image/png'}));return window.__passgenTestUrls}
+      finally{URL.createObjectURL=window.__passgenTestCreate;delete document.getElementById('qr-canvas').toBlob;delete window.__passgenTestQrCallback;delete window.__passgenTestCreate;delete window.__passgenTestUrls}
+    }),0);
     assert.ok(await output.evaluate(x=>x.value===''));
     assert.equal(await blank(),true);
+    // Deferred clipboard completion must not overwrite the clear status.
+    await page.locator('#generate-btn').click();
+    await page.evaluate(()=>{navigator.clipboard.writeText=()=>new Promise(resolve=>{window.__passgenTestCopyResolve=resolve})});
+    await page.locator('#copy-btn').click();
+    assert.equal(await page.evaluate(()=>typeof window.__passgenTestCopyResolve),'function');
+    await page.locator('#clear-btn').click();
+    assert.ok(await page.evaluate(async()=>{
+      const status=document.getElementById('status'),before=status.textContent;
+      try{window.__passgenTestCopyResolve();await Promise.resolve();return status.textContent===before}
+      finally{delete navigator.clipboard.writeText;delete window.__passgenTestCopyResolve}
+    }));
+    // Real navigation away and back. Report whether BFCache actually restored
+    // the document rather than claiming that a normal reload proves BFCache.
+    await page.locator('#generate-btn').click();
+    await page.locator('#qr-toggle').click();
+    await page.goto('about:blank');
+    await page.goBack({waitUntil:'domcontentloaded'});
+    await page.locator('#generate-btn').waitFor();
+    assert.ok(await output.evaluate(x=>x.value===''));
+    assert.equal(await blank(),true);
+    console.log('Navigation return cleared output; BFCache restoration observed: '+String(await page.evaluate(()=>window.__passgenTestRestored===true)));
     await page.locator('#generate-btn').click();
     await page.locator('#qr-toggle').click();
     await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
@@ -59,10 +133,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(await blank(),true);
     assert.ok(await page.evaluate(()=>localStorage.length===0&&sessionStorage.length===0));
     assert.equal((await context.cookies()).length,0);
+    assert.equal(await page.evaluate(async()=>typeof indexedDB.databases==='function'&&(await indexedDB.databases()).length===0),true);
+    assert.equal(await page.evaluate(async()=>!!navigator.serviceWorker&&(await navigator.serviceWorker.getRegistrations()).length===0),true);
+    assert.equal(await page.evaluate(async()=>!!window.caches&&(await caches.keys()).length===0),true);
     // CSP must reject a same-origin fetch before any request reaches the server.
     assert.equal(await page.evaluate(async()=>{try{await fetch('/index.html');return false}catch{return true}}),true);
     assert.equal(unexpected.length,0);
     assert.equal(errors.length,0);
-    console.log('Browser CSP, request allowlist, storage, QR cleanup, pagehide and failed generation checks passed.');
-  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+    console.log('Browser security PASS: secure context, mask/reveal, actual clipboard and PNG raster, deferred callback invalidation, navigation/pagehide cleanup, storage/cookies/IndexedDB/service workers/cache, CSP, request allowlist and RNG failure.');
+  }finally{if(browser)await browser.close();if(server.listening)await new Promise(resolve=>server.close(resolve));}
 })().catch(err=>{console.error(err.message);process.exitCode=1;});

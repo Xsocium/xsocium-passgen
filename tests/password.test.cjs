@@ -6,7 +6,7 @@ for(const level of ['Weak','Medium','Strong'])for(const n of [16,24,64])test(`${
     const value=p.generatePassword(level,n);assert.equal(value.length,n);
     if(level==='Weak')assert.match(value,/^[a-zA-Z]+$/);
     if(level==='Medium'){assert.match(value,/^[a-zA-Z0-9]+$/);assert.match(value,/[a-zA-Z]/);assert.match(value,/[0-9]/)}
-    if(level==='Strong'){assert.match(value,/[a-z]/);assert.match(value,/[A-Z]/);assert.match(value,/[0-9]/);assert.ok([...value].some(c=>p.SYMBOLS.includes(c)))}
+    if(level==='Strong'){assert.ok([...value].every(c=>(p.LETTERS+p.DIGITS+p.SYMBOLS).includes(c)));assert.match(value,/[a-z]/);assert.match(value,/[A-Z]/);assert.match(value,/[0-9]/);assert.ok([...value].some(c=>p.SYMBOLS.includes(c)))}
   }
 });
 test('validation',()=>{for(const length of [-1,0,6,15,65,16.5,NaN])assert.throws(()=>p.generatePassword('Strong',length),RangeError);assert.throws(()=>p.generatePassword('Nope',16),RangeError)});

@@ -24,6 +24,7 @@
   // Independent uniform draws, conditioned on the requested character classes.
   // Reject the whole candidate rather than inserting mandatory characters.
   function generatePassword(level='Strong', length=16){
+    if (typeof window !== 'undefined' && global.isSecureContext !== true) throw new Error('Secure browser context required');
     if (!Number.isInteger(length) || length<MIN_LENGTH || length>MAX_LENGTH) throw new RangeError('Password length must be an integer from 16 to 64');
     let chars, required;
     if(level==='Weak'){chars=LETTERS;required=[];}

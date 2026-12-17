@@ -33,3 +33,24 @@ test('rejects below policy minimum and above maximum',()=>{
   const p=load(undefined);
   for(const n of [6,15,65,NaN,16.5])assert.throws(()=>p.generatePassword('Strong',n),/16 to 64/);
 });
+
+function loadBrowser(crypto,isSecureContext){
+  const window={crypto,isSecureContext};vm.runInNewContext(source,{window});
+  return window.XsociumPassword;
+}
+test('insecure browser context refuses generation before any random draw',()=>{
+  const rng=sequence(Array(16).fill(0));
+  for(const secure of [false,undefined])assert.throws(()=>loadBrowser(rng,secure).generatePassword('Weak',16),/Secure browser context required/);
+  assert.equal(rng.reads,0);
+});
+test('secure browser context permits generation',()=>{
+  const rng=sequence(Array(16).fill(0));
+  assert.equal(loadBrowser(rng,true).generatePassword('Weak',16),'A'.repeat(16));
+  assert.equal(rng.reads,16);
+});
+test('password alphabets have the expected disjoint sizes and no duplicates',()=>{
+  const p=load(undefined);
+  for(const [chars,n] of [[p.LOWER,26],[p.UPPER,26],[p.DIGITS,10],[p.SYMBOLS,32],[p.LETTERS,52],[p.LETTERS+p.DIGITS+p.SYMBOLS,94]]){
+    assert.equal(chars.length,n);assert.equal(new Set(chars).size,n);
+  }
+});

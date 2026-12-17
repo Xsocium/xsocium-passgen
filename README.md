@@ -4,7 +4,7 @@ A small, privacy-first browser utility. Vanilla HTML, CSS, and JavaScript; no ba
 
 ## Features
 - Length 16–64 (default 16); three character sets: letters, letters + digits, letters + digits + symbols. Internal legacy option identifiers remain unchanged. Length and character set determine the search space; labels are not strength guarantees.
-- Cryptographically secure Web Crypto random values, unbiased character selection and whole-candidate rejection for uniform sampling over valid strings. No insecure fallback; bounded retries fail closed.
+- Cryptographically secure Web Crypto random values, unbiased character selection and whole-candidate rejection for uniform sampling over valid strings. No insecure fallback; bounded retries fail closed. Browser generation requires a secure context (HTTPS or a trustworthy localhost development origin).
 - Mask/reveal/copy password; opt-in QR creation and PNG download.
 - German default, English toggle, responsive design and keyboard-accessible controls.
 - Strict `connect-src 'none'` content security policy and exclusively local assets.
@@ -12,28 +12,37 @@ A small, privacy-first browser utility. Vanilla HTML, CSS, and JavaScript; no ba
 ### QR security
 QR codes include **the password in plain text**. Reveal/download one only if you know how it will be shared and stored. Passwords and QR images are generated in browser memory; application code does not upload, persist or log them. Hiding or clearing a QR resets its canvas; clearing, regeneration and page exit discard the application reference and display. JavaScript cannot guarantee physical memory erasure. Downloaded files remain on the device until the user removes them. Clipboard contents are controlled by the user's browser/OS and may be retained by clipboard managers. Do not share screenshots.
 
-### Usage
-Open `index.html` in a modern browser. For local HTTPS-equivalent development, serve the directory:
+### Local development (disposable test values only)
+
+Build the same allowlisted artifact used by Pages:
 
 ```sh
-python -m http.server 8000
+node scripts/build-static.cjs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Visit http://localhost:8000. `navigator.clipboard` requires a secure context (localhost or HTTPS).
+Open http://localhost:8000. Modern browsers treat loopback as a trustworthy development context. Python's simple HTTP server does **not** apply Cloudflare's `_headers`; it is not a production security configuration. Use the CI browser fixture or a qualified HTTPS preview to verify response headers. Do not use actual account passwords in development or preview.
 
 ### Tests
+
 ```sh
 node --test tests/*.test.cjs
+node scripts/build-static.cjs
+node tests/static-security.cjs
 ```
 
-### Deploy to Cloudflare Pages
-1. Create repository `xsocium-passgen` in the `Xsocium` GitHub account.
-2. Upload these files to the repository's `main` branch.
-3. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git. Select this repository.
-4. Framework preset: **None**; Build command: **empty**; Build output directory: **/** or `.`; production branch: `main`.
-5. Deploy; optionally add a custom domain later.
+The required GitHub Actions `security` job also installs the locked, test-only browser driver and runs the browser regressions. See [release gate](docs/RELEASE-GATE.md).
 
-Cloudflare's `_headers` file configures the HTTP security headers on Pages. No Workers Functions or other resources are required.
+### Controlled Cloudflare Pages release
+
+The existing canonical project is `xpassgen` (production branch `main`). The repository remains public; protected pull requests, required security CI and eligible independent review are mandatory. Never upload directly to main or deploy the repository root.
+
+- Build command: `node scripts/build-static.cjs`
+- Build output directory: `dist`
+- No Pages Functions, production npm dependencies, accounts, ads or analytics.
+- Automatic production deployment remains disabled during qualification. Keep the legacy project frozen pending reconciliation.
+
+Follow [RELEASE-GATE.md](docs/RELEASE-GATE.md) for preview evidence, owner authorization, exact approved merged revision, manual deployment, post-release verification and rollback/maintenance decisions. Do not use an unqualified preview or historical release for real passwords.
 
 ## Branding
 Public branding: **Powered by Xsocium**. No ownership links or other brand credits in the public interface.
@@ -45,6 +54,6 @@ The locally bundled QR generator is based on Kazuhiko Arase's MIT-licensed QRCod
 
 ## Live application
 
-https://xpassgen.pages.dev
+https://passgen.xsocium.com/
 
-Deployment source: the `main` branch of this GitHub repository. The older Pages project remains available during the migration.
+The canonical Pages project also has aliases. During release qualification, the previous production version remains available and is not the hardened candidate. Do not advertise the legacy endpoint. See the release gate and Jira RL-123/RL-124 for authoritative release disposition.
