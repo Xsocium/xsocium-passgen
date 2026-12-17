@@ -27,3 +27,5 @@ jobs:
         env:
           NODE_PATH: ${{ github.workspace }}/candidate/ci/node_modules
         run: node verification/preview-browser.cjs
+      - name: Emit fixed public QR test matrices
+        run: node verification/qr-fixtures.cjs
