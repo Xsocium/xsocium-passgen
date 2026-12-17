@@ -1,0 +1,37 @@
+name: PassGen security
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['feature/passgen-wp1-security-hardening', main]
+permissions:
+  contents: read
+jobs:
+  security:
+    name: security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Fetch exact public candidate without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin https://github.com/Xsocium/xsocium-passgen.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify unit tests and vendor integrity
+        run: |
+          node --version
+          node --test tests/*.test.cjs
+          node scripts/build-static.cjs
+          node tests/static-security.cjs
+      - name: Install pinned browser test driver
+        run: |
+          npm install --prefix "$RUNNER_TEMP/passgen-ci" --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright-core@1.66.0
+          google-chrome --version
+      - name: Browser privacy and lifecycle tests
+        env:
+          NODE_PATH: ${{ runner.temp }}/passgen-ci/node_modules
+        run: node tests/browser-security.cjs
