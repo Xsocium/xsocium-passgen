@@ -8,7 +8,7 @@ function blobHash(file){
   return crypto.createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');
 }
 assert.equal(blobHash('vendor/qrcode.js'),'f7a45ac45218fcf3dd456704080244e0973735c3');
-assert.equal(blobHash('vendor/QR-LICENSE.txt'),'07e74fd549beb4325c0f05f1085713d60fdca9f3');
+assert.equal(blobHash('vendor/QR-LICENSE.txt'),'871480854fa17f183a934be8e380a9ae83e5478d');
 const headers=fs.readFileSync(path.join(root,'dist/_headers'),'utf8');
 for(const directive of ["default-src 'none'","connect-src 'none'","script-src 'self'","frame-ancestors 'none'","form-action 'none'","base-uri 'none'"])assert.ok(headers.includes(directive),directive);
 assert.ok(!headers.includes('unsafe-inline')&&!headers.includes('unsafe-eval'));

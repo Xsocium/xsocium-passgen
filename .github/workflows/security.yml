@@ -29,6 +29,10 @@ jobs:
           node tests/static-security.cjs
       - name: Install pinned browser test driver
         run: |
+          mkdir -p "$RUNNER_TEMP/passgen-ci"
+          printf '{"name":"passgen-ci","version":"1.0.0","private":true,"dependencies":{"playwright-core":"1.66.0"}}\n' > "$RUNNER_TEMP/passgen-ci/package.json"
+          npm install --prefix "$RUNNER_TEMP/passgen-ci" --package-lock-only --ignore-scripts --no-audit --no-fund
+          node -e 'const p=require(process.argv[1]); console.log("PASSGEN_LOCK_JSON="+JSON.stringify(p))' "$RUNNER_TEMP/passgen-ci/package-lock.json"
           npm install --prefix "$RUNNER_TEMP/passgen-ci" --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright-core@1.66.0
           google-chrome --version
       - name: Browser privacy and lifecycle tests
