@@ -115,9 +115,14 @@ const server=http.createServer((req,res)=>{
     // the document rather than claiming that a normal reload proves BFCache.
     await page.locator('#generate-btn').click();
     await page.locator('#qr-toggle').click();
+    await page.evaluate(()=>{window.__passgenTestRestored=undefined});
     await page.goto('about:blank');
-    await page.goBack({waitUntil:'domcontentloaded'});
+    // BFCache restoration need not dispatch DOMContentLoaded again. Wait for
+    // committed history navigation and the pageshow observation instead.
+    await page.goBack({waitUntil:'commit'});
+    await page.waitForURL(origin+'/',{waitUntil:'commit'});
     await page.locator('#generate-btn').waitFor();
+    await page.waitForFunction(()=>typeof window.__passgenTestRestored==='boolean');
     assert.ok(await output.evaluate(x=>x.value===''));
     assert.equal(await blank(),true);
     console.log('Navigation return cleared output; BFCache restoration observed: '+String(await page.evaluate(()=>window.__passgenTestRestored===true)));
