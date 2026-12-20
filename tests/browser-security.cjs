@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
     const unexpected=[],errors=[];
     await context.route('**/*',route=>{
       const u=new URL(route.request().url());
-      if(u.origin!==origin||!allowed.has(u.pathname)||route.request().method()!=='GET'||(u.search&&!(u.pathname==='/favicon.svg'&&u.search==='?v=xsocium-20261109')&&!(u.pathname==='/css/style.css'&&u.search==='?v=a97bc312621d')&&!(u.pathname==='/js/app.js'&&u.search==='?v=english-default'))){unexpected.push('unexpected request');return route.abort();}
+      if(u.origin!==origin||!allowed.has(u.pathname)||route.request().method()!=='GET'||(u.search&&!(u.pathname==='/favicon.svg'&&u.search==='?v=xsocium-20261109')&&!(u.pathname==='/css/style.css'&&u.search==='?v=20261220-language-button')&&!(u.pathname==='/js/app.js'&&u.search==='?v=english-default'))){unexpected.push('unexpected request');return route.abort();}
       return route.continue();
     });
     page.on('pageerror',()=>errors.push('page error'));
@@ -40,10 +40,12 @@ const server=http.createServer((req,res)=>{
     assert.equal(res.status(),200);
     assert.ok((await res.headerValue('content-security-policy')).includes("connect-src 'none'"));
     assert.equal(await page.evaluate(()=>window.isSecureContext),true);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'css/style.css?v=a97bc312621d');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'css/style.css?v=20261220-language-button');
     for(const selector of ['.platform-header','.platform-footer']){
       assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 46, 51)');
     }
+    const buttonStyle=await page.locator('#language-toggle').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderColor,s.color]});
+    assert.deepEqual(buttonStyle,['rgba(0, 0, 0, 0)','rgb(167, 192, 185)','rgb(255, 254, 250)']);
     const logo=page.locator('.platform-nav .brand-mark');
     assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0));
     assert.equal(await page.locator('.platform-nav [aria-current="page"]').textContent(),'PassGen');
