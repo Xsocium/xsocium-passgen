@@ -45,8 +45,7 @@ The existing canonical project is `xpassgen` (production branch `main`). The rep
 Follow [RELEASE-GATE.md](docs/RELEASE-GATE.md) for preview evidence, owner authorization, exact approved merged revision, manual deployment, post-release verification and rollback/maintenance decisions. Do not use an unqualified preview or historical release for real passwords.
 
 ## Branding
-Public branding: **Powered by Xsocium**. No ownership links or other brand credits in the public interface.
-The public header wordmark (`assets/xsocium-wordmark.svg`) and favicon (`favicon.svg`) are exact copies of the approved SVGs in the private `Xsocium/xsocium-brand` repository. SVG shape paths are unchanged. Web copies of these assets are publicly retrievable by visitors.
+PassGen matches the RandomLab header and footer while keeping its own hosting and release process. The header uses the existing local Xsocium icon (`favicon.svg`), highlights PassGen, and retains the DE/EN control. The footer has one link: Visit Xsocium. All project and Xsocium links are plain HTTPS links with `rel="noreferrer"`; there are no shared scripts, trackers or remote assets. The packaged wordmark and favicon remain exact copies of the approved Xsocium SVGs.
 The user-interface colors complement the official Xsocium navy/teal palette.
 
 ## Third-party license

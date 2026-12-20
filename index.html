@@ -13,15 +13,8 @@
   <script defer src="js/app.js"></script>
 </head>
 <body>
+  <header class="platform-header"><nav class="shell platform-nav" aria-label="RandomLab platform"><a class="brand" href="https://randomlab.xsocium.com/" rel="noreferrer" aria-label="RandomLab overview, an Xsocium initiative"><img class="brand-mark" src="/favicon.svg?v=xsocium-20261109" width="32" height="32" alt=""><span>RANDOM<b>LAB</b></span></a><div class="navlinks"><a href="https://randomlab.xsocium.com/" rel="noreferrer">Overview</a><a href="https://dice.xsocium.com/" rel="noreferrer">Dice</a><a href="https://stochastic.xsocium.com/" rel="noreferrer">Stochastic</a><a href="https://passgen.xsocium.com/" rel="noreferrer" aria-current="page">PassGen</a></div><div class="platform-actions"><a class="parent" href="https://xsocium.com/" rel="noreferrer">XSOCIUM ↗</a><button type="button" id="language-toggle" class="lang-toggle" aria-label="Switch language to English">EN</button></div></nav></header>
   <div class="page-shell">
-    <header class="site-header" aria-label="Website">
-      <a class="identity" href="./" aria-label="Xsocium Passwortgenerator Startseite">
-        <img class="identity-logo" src="assets/xsocium-wordmark.svg" width="190" height="50" alt="Xsocium">
-        <span class="identity-suffix">/ tools</span>
-      </a>
-      <button type="button" id="language-toggle" class="lang-toggle" aria-label="Switch language to English">EN</button>
-    </header>
-
     <main class="content">
       <div class="intro">
         <div class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span><span data-i18n="eyebrow">DEIN PRIVATER WORKSPACE</span></div>
@@ -77,8 +70,34 @@
 
       <div class="trust-strip"><div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><div><strong data-i18n="trustOneTitle">100 % lokal</strong><p data-i18n="trustOneText">Verarbeitung direkt im Browser</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong data-i18n="trustTwoTitle">Keine serverseitige Speicherung</strong><p data-i18n="trustTwoText">Keine Accounts, keine Datenbank</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong data-i18n="trustThreeTitle">Kryptografisch sicher</strong><p data-i18n="trustThreeText">Web Crypto API statt Math.random()</p></div></div></div>
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
+      <details class="passgen-method">
+        <summary>
+          <span lang="de">So funktioniert PassGen</span>
+          <span lang="en">How PassGen works</span>
+        </summary>
+        <div lang="de">
+          <p>PassGen erzeugt dein Passwort direkt im Browser. Bei denselben Einstellungen ist jede gültige Zeichenfolge gleich wahrscheinlich. Das Passwort wird nicht an einen Server gesendet.</p>
+          <p>Die Web Crypto API ist eine eingebaute Schnittstelle des Browsers für kryptografische Aufgaben. PassGen nutzt davon <code>crypto.getRandomValues()</code>, um schwer vorhersagbare Zufallswerte zu beziehen. Der Browser liefert die Zufallswerte; PassGen wählt daraus Zeichen aus dem eingestellten Zeichensatz. Ist die Funktion nicht verfügbar, erzeugt PassGen kein Passwort, statt auf eine weniger sichere Zufallsquelle auszuweichen.</p>
+          <ul>
+            <li><strong>Nur Buchstaben:</strong> Groß- und Kleinbuchstaben.</li>
+            <li><strong>Buchstaben und Zahlen:</strong> zusätzlich die Ziffern 0 bis 9.</li>
+            <li><strong>Buchstaben, Zahlen, Symbole:</strong> zusätzlich Sonderzeichen.</li>
+          </ul>
+          <p>Jedes zusätzliche Zeichen vervielfacht die Zahl der möglichen Passwörter. Bei gleicher Länge bietet ein größerer Zeichensatz mehr Möglichkeiten. Die Optionen sind keine Sicherheitsstufen: Wähle eine möglichst große Länge, die der Dienst akzeptiert, und verwende für jedes Konto ein eigenes Passwort.</p>
+        </div>
+        <div lang="en">
+          <p>PassGen creates your password in your browser. With the same settings, every valid string is equally likely. Your password is not sent to a server.</p>
+          <p>The Web Crypto API is a built-in browser interface for cryptographic tasks. PassGen uses one part of it, <code>crypto.getRandomValues()</code>, to obtain random values designed to be hard to predict. The browser supplies the randomness; PassGen uses it to pick characters from your chosen set. If the function is unavailable, PassGen refuses to generate a password instead of falling back to a less secure source.</p>
+          <ul>
+            <li><strong>Letters only:</strong> uppercase and lowercase letters.</li>
+            <li><strong>Letters and digits:</strong> adds 0 through 9.</li>
+            <li><strong>Letters, digits, and symbols:</strong> adds special characters.</li>
+          </ul>
+          <p>Each extra character multiplies the number of possible passwords. At the same length, a larger character set gives you more possibilities. These options are not security ratings: choose a long password the service accepts and use a different one for each account.</p>
+        </div>
+      </details>
     </main>
-    <footer class="site-footer"><span>© 2026 <strong>Xsocium</strong> · <span data-i18n="footer">Ein unabhängiges, privates Web-Tool</span></span><span class="footer-right"><span class="footer-dot"></span><span data-i18n="powered">Powered by Xsocium</span></span></footer>
   </div>
+  <footer class="platform-footer"><div class="shell footer"><div><strong>RandomLab</strong> <span>· an Xsocium scientific initiative</span></div><a href="https://xsocium.com/" rel="noreferrer">Visit Xsocium ↗</a></div></footer>
 </body>
 </html>

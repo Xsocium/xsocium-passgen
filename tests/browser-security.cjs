@@ -40,6 +40,30 @@ const server=http.createServer((req,res)=>{
     assert.equal(res.status(),200);
     assert.ok((await res.headerValue('content-security-policy')).includes("connect-src 'none'"));
     assert.equal(await page.evaluate(()=>window.isSecureContext),true);
+    const logo=page.locator('.platform-nav .brand-mark');
+    assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0));
+    assert.equal(await page.locator('.platform-nav [aria-current="page"]').textContent(),'PassGen');
+    for(const width of [320,390,1366]){
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.locator('.platform-nav').evaluate(nav=>nav.scrollWidth<=nav.clientWidth));
+      assert.ok(await page.locator('#language-toggle').isVisible());
+      assert.ok(await page.locator('.passgen-method').evaluate(note=>note.scrollWidth<=note.clientWidth));
+    }
+    await page.locator('#language-toggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    const method=page.locator('.passgen-method');
+    const summary=method.locator('summary');
+    assert.ok(await summary.getByText('How PassGen works',{exact:true}).isVisible());
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await method.locator('div[lang="en"] li:visible').count(),3);
+    assert.equal(await method.locator('div[lang="de"] li:visible').count(),0);
+    await page.locator('#language-toggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'de');
+    assert.ok(await summary.getByText('So funktioniert PassGen',{exact:true}).isVisible());
+    assert.equal(await method.locator('div[lang="de"] li:visible').count(),3);
+    assert.equal(await method.locator('div[lang="en"] li:visible').count(),0);
+    await summary.click();
     const output=page.locator('#password-output');
     const canvas=page.locator('#qr-canvas');
     const blank=()=>canvas.evaluate(c=>!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(Boolean));
