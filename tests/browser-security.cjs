@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
     const unexpected=[],errors=[];
     await context.route('**/*',route=>{
       const u=new URL(route.request().url());
-      if(u.origin!==origin||!allowed.has(u.pathname)||route.request().method()!=='GET'||(u.search&&!(u.pathname==='/favicon.svg'&&u.search==='?v=xsocium-20261109')&&!(u.pathname==='/css/style.css'&&u.search==='?v=20261220-language-button')&&!(u.pathname==='/js/app.js'&&u.search==='?v=english-default'))){unexpected.push('unexpected request');return route.abort();}
+      if(u.origin!==origin||!allowed.has(u.pathname)||route.request().method()!=='GET'||(u.search&&!(u.pathname==='/favicon.svg'&&u.search==='?v=xsocium-20261109')&&!(u.pathname==='/css/style.css'&&u.search==='?v=20261220-randomlab-style')&&!(u.pathname==='/js/app.js'&&u.search==='?v=english-default'))){unexpected.push('unexpected request');return route.abort();}
       return route.continue();
     });
     page.on('pageerror',()=>errors.push('page error'));
@@ -40,10 +40,13 @@ const server=http.createServer((req,res)=>{
     assert.equal(res.status(),200);
     assert.ok((await res.headerValue('content-security-policy')).includes("connect-src 'none'"));
     assert.equal(await page.evaluate(()=>window.isSecureContext),true);
-    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'css/style.css?v=20261220-language-button');
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'css/style.css?v=20261220-randomlab-style');
     for(const selector of ['.platform-header','.platform-footer']){
       assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 46, 51)');
     }
+    assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(244, 243, 237)');
+    assert.match(await page.locator('h1').evaluate(el=>getComputedStyle(el).fontFamily),/^Georgia/);
+    assert.equal(await page.locator('#generate-btn').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 107, 86)');
     const buttonStyle=await page.locator('#language-toggle').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.borderColor,s.color]});
     assert.deepEqual(buttonStyle,['rgba(0, 0, 0, 0)','rgb(167, 192, 185)','rgb(255, 254, 250)']);
     const logo=page.locator('.platform-nav .brand-mark');
@@ -51,6 +54,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.platform-nav [aria-current="page"]').textContent(),'PassGen');
     for(const width of [320,390,1366]){
       await page.setViewportSize({width,height:844});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.ok(await page.locator('.platform-nav').evaluate(nav=>nav.scrollWidth<=nav.clientWidth));
       assert.ok(await page.locator('#language-toggle').isVisible());
       assert.ok(await page.locator('.passgen-method').evaluate(note=>note.scrollWidth<=note.clientWidth));
@@ -71,6 +75,11 @@ const server=http.createServer((req,res)=>{
     assert.equal(await method.locator('div[lang="de"] li:visible').count(),3);
     assert.equal(await method.locator('div[lang="en"] li:visible').count(),0);
     assert.equal(await page.locator('#generate-btn').textContent(),'Passwort generieren');
+    for(const width of [320,390]){
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await page.setViewportSize({width:1366,height:844});
     await page.locator('#language-toggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     assert.equal(await page.locator('#generate-btn').textContent(),'Generate password');
