@@ -1,74 +1,74 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#132b36">
-  <meta name="description" content="Ein sicherer Passwort-Generator mit QR-Code. Kostenlos, ohne Konto und vollständig im Browser. Powered by Xsocium.">
-  <title>Passwort Generator & QR Utility · Xsocium</title>
+  <meta name="description" content="A secure password generator with QR codes. Free, no account, entirely in your browser. Powered by Xsocium.">
+  <title>Password Generator & QR Utility · Xsocium</title>
   <link rel="icon" href="favicon.svg?v=xsocium-20261109" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=a97bc312621d">
   <script defer src="vendor/qrcode.js"></script>
   <script defer src="js/password.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/app.js?v=english-default"></script>
 </head>
 <body>
-  <header class="platform-header"><nav class="shell platform-nav" aria-label="RandomLab platform"><a class="brand" href="https://randomlab.xsocium.com/" rel="noreferrer" aria-label="RandomLab overview, an Xsocium initiative"><img class="brand-mark" src="/favicon.svg?v=xsocium-20261109" width="32" height="32" alt=""><span>RANDOM<b>LAB</b></span></a><div class="navlinks"><a href="https://randomlab.xsocium.com/" rel="noreferrer">Overview</a><a href="https://dice.xsocium.com/" rel="noreferrer">Dice</a><a href="https://stochastic.xsocium.com/" rel="noreferrer">Stochastic</a><a href="https://passgen.xsocium.com/" rel="noreferrer" aria-current="page">PassGen</a></div><div class="platform-actions"><a class="parent" href="https://xsocium.com/" rel="noreferrer">XSOCIUM ↗</a><button type="button" id="language-toggle" class="lang-toggle" aria-label="Switch language to English">EN</button></div></nav></header>
+  <header class="platform-header"><nav class="shell platform-nav" aria-label="RandomLab platform"><a class="brand" href="https://randomlab.xsocium.com/" rel="noreferrer" aria-label="RandomLab overview, an Xsocium initiative"><img class="brand-mark" src="/favicon.svg?v=xsocium-20261109" width="32" height="32" alt=""><span>RANDOM<b>LAB</b></span></a><div class="navlinks"><a href="https://randomlab.xsocium.com/" rel="noreferrer">Overview</a><a href="https://dice.xsocium.com/" rel="noreferrer">Dice</a><a href="https://stochastic.xsocium.com/" rel="noreferrer">Stochastic</a><a href="https://passgen.xsocium.com/" rel="noreferrer" aria-current="page">PassGen</a></div><div class="platform-actions"><a class="parent" href="https://xsocium.com/" rel="noreferrer">XSOCIUM ↗</a><button type="button" id="language-toggle" class="lang-toggle" aria-label="Zu Deutsch wechseln">DE</button></div></nav></header>
   <div class="page-shell">
     <main class="content">
       <div class="intro">
-        <div class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span><span data-i18n="eyebrow">DEIN PRIVATER WORKSPACE</span></div>
-        <h1 data-i18n="title">Passwort Generator<span class="accent"> & QR Utility</span></h1>
-        <p class="subtitle" data-i18n="subtitle">Sichere Passwörter in Sekunden. Alles passiert direkt in deinem Browser.</p>
+        <div class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span><span data-i18n="eyebrow">YOUR PRIVATE WORKSPACE</span></div>
+        <h1 data-i18n="title">Password Generator<span class="accent"> & QR Utility</span></h1>
+        <p class="subtitle" data-i18n="subtitle">Secure passwords in seconds. Everything happens right in your browser.</p>
       </div>
 
       <div class="workspace">
         <section class="panel generator-panel" aria-labelledby="generator-heading">
-          <div class="panel-top"><div><p class="overline" data-i18n="stepOne">01 / GENERIEREN</p><h2 id="generator-heading" data-i18n="generatorHeading">Dein neues Passwort</h2></div><span class="mini-icon" aria-hidden="true">✳</span></div>
-          <label class="field-label" for="password-output" data-i18n="passwordLabel">Generiertes Passwort</label>
+          <div class="panel-top"><div><p class="overline" data-i18n="stepOne">01 / GENERATE</p><h2 id="generator-heading" data-i18n="generatorHeading">Your new password</h2></div><span class="mini-icon" aria-hidden="true">✳</span></div>
+          <label class="field-label" for="password-output" data-i18n="passwordLabel">Generated password</label>
           <div class="password-box">
             <input id="password-output" type="password" value="" placeholder="••••••••••••••••" readonly spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="password-help">
-            <button id="visibility-btn" type="button" class="icon-btn" aria-label="Passwort anzeigen" title="Passwort anzeigen" disabled>
+            <button id="visibility-btn" type="button" class="icon-btn" aria-label="Show password" title="Show password" disabled>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/></svg>
             </button>
-            <button id="copy-btn" type="button" class="icon-btn" aria-label="Passwort kopieren" title="Passwort kopieren" disabled>
+            <button id="copy-btn" type="button" class="icon-btn" aria-label="Copy password" title="Copy password" disabled>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
             </button>
           </div>
-          <p id="password-help" class="helper" data-i18n="passwordHelp">Dein Passwort wird nur im Browser verarbeitet. Zwischenablage, Downloads und Browser können Kopien behalten.</p>
+          <p id="password-help" class="helper" data-i18n="passwordHelp">Your password is processed in this browser. Clipboard, downloads and browser features may retain copies.</p>
 
           <div class="form-grid">
             <div class="form-field">
-              <label class="field-label" for="strength" data-i18n="strengthLabel">Zeichensatz</label>
+              <label class="field-label" for="strength" data-i18n="strengthLabel">Character set</label>
               <select id="strength">
-                <option value="Strong" data-i18n="strong">Buchstaben, Zahlen, Symbole</option>
-                <option value="Medium" data-i18n="medium">Buchstaben und Zahlen</option>
-                <option value="Weak" data-i18n="weak">Nur Buchstaben</option>
+                <option value="Strong" data-i18n="strong">Letters, digits, symbols</option>
+                <option value="Medium" data-i18n="medium">Letters and digits</option>
+                <option value="Weak" data-i18n="weak">Letters only</option>
               </select>
             </div>
             <div class="form-field">
-              <label class="field-label" for="length" data-i18n="lengthLabel">Zeichen-Länge</label>
+              <label class="field-label" for="length" data-i18n="lengthLabel">Character length</label>
               <div class="length-control">
-                <button id="length-minus" class="length-btn" type="button" aria-label="Länge reduzieren">−</button>
+                <button id="length-minus" class="length-btn" type="button" aria-label="Decrease length">−</button>
                 <input id="length" type="number" min="16" max="64" step="1" value="16" inputmode="numeric">
-                <button id="length-plus" class="length-btn" type="button" aria-label="Länge erhöhen">+</button>
+                <button id="length-plus" class="length-btn" type="button" aria-label="Increase length">+</button>
               </div>
             </div>
           </div>
-          <div class="range-row"><span>16</span><input id="length-range" type="range" min="16" max="64" step="1" value="16" aria-label="Zeichen-Länge wählen"><span>64</span></div>
-          <div class="actions"><button id="generate-btn" class="primary-btn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.65 5.65l2.12 2.12m8.46 8.46 2.12 2.12m0-12.7-2.12 2.12m-8.46 8.46-2.12 2.12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="generate">Passwort generieren</span></button><button id="clear-btn" class="secondary-btn" type="button" data-i18n="clear">Löschen</button></div>
+          <div class="range-row"><span>16</span><input id="length-range" type="range" min="16" max="64" step="1" value="16" aria-label="Choose character length"><span>64</span></div>
+          <div class="actions"><button id="generate-btn" class="primary-btn" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.65 5.65l2.12 2.12m8.46 8.46 2.12 2.12m0-12.7-2.12 2.12m-8.46 8.46-2.12 2.12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="generate">Generate password</span></button><button id="clear-btn" class="secondary-btn" type="button" data-i18n="clear">Clear</button></div>
         </section>
 
         <section class="panel qr-panel" aria-labelledby="qr-heading">
-          <div class="panel-top"><div><p class="overline" data-i18n="stepTwo">02 / OPTIONAL TEILEN</p><h2 id="qr-heading" data-i18n="qrHeading">QR-Code</h2></div><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z" stroke="currentColor" stroke-width="1.2"/></svg></span></div>
-          <div class="qr-canvas-container" id="qr-area"><div class="qr-empty" id="qr-empty"><div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><rect x="11" y="11" width="23" height="23" rx="2" stroke="currentColor" stroke-width="2.7"/><rect x="18" y="18" width="9" height="9" fill="currentColor"/><rect x="46" y="11" width="23" height="23" rx="2" stroke="currentColor" stroke-width="2.7"/><rect x="53" y="18" width="9" height="9" fill="currentColor"/><rect x="11" y="46" width="23" height="23" rx="2" stroke="currentColor" stroke-width="2.7"/><rect x="18" y="53" width="9" height="9" fill="currentColor"/><path d="M46 46h8v8h-8zm15 0h8v8h-8zM46 61h8v8h-8zM61 61h8v8h-8z" fill="currentColor" opacity=".55"/></svg></div><span data-i18n="qrPlaceholder">Noch kein QR-Code</span></div><canvas id="qr-canvas" width="512" height="512" hidden role="img" aria-label="QR-Code mit generiertem Passwort"></canvas></div>
-          <p class="qr-note" data-i18n="qrNote">Ein QR-Code enthält dein Passwort im Klartext. Nur anzeigen, wenn du ihn wirklich brauchst.</p>
-          <button id="qr-toggle" type="button" class="outline-btn" disabled><span data-i18n="showQr">QR-Code anzeigen</span></button>
-          <button id="download-btn" type="button" class="secondary-btn download-btn" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="saveQr">QR-Code als PNG speichern</span></button>
+          <div class="panel-top"><div><p class="overline" data-i18n="stepTwo">02 / OPTIONAL SHARING</p><h2 id="qr-heading" data-i18n="qrHeading">QR code</h2></div><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z" stroke="currentColor" stroke-width="1.2"/></svg></span></div>
+          <div class="qr-canvas-container" id="qr-area"><div class="qr-empty" id="qr-empty"><div class="empty-illustration" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><rect x="11" y="11" width="23" height="23" rx="2" stroke="currentColor" stroke-width="2.7"/><rect x="18" y="18" width="9" height="9" fill="currentColor"/><rect x="46" y="11" width="23" height="23" rx="2" stroke="currentColor" stroke-width="2.7"/><rect x="53" y="18" width="9" height="9" fill="currentColor"/><rect x="11" y="46" width="23" height="23" rx="2" stroke="currentColor" stroke-width="2.7"/><rect x="18" y="53" width="9" height="9" fill="currentColor"/><path d="M46 46h8v8h-8zm15 0h8v8h-8zM46 61h8v8h-8zM61 61h8v8h-8z" fill="currentColor" opacity=".55"/></svg></div><span data-i18n="qrPlaceholder">No QR code yet</span></div><canvas id="qr-canvas" width="512" height="512" hidden role="img" aria-label="QR code containing the generated password"></canvas></div>
+          <p class="qr-note" data-i18n="qrNote">A QR code exposes your password in plain text. Reveal it only when you need to.</p>
+          <button id="qr-toggle" type="button" class="outline-btn" disabled><span data-i18n="showQr">Show QR code</span></button>
+          <button id="download-btn" type="button" class="secondary-btn download-btn" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="saveQr">Download QR code as PNG</span></button>
         </section>
       </div>
 
-      <div class="trust-strip"><div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><div><strong data-i18n="trustOneTitle">100 % lokal</strong><p data-i18n="trustOneText">Verarbeitung direkt im Browser</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong data-i18n="trustTwoTitle">Keine serverseitige Speicherung</strong><p data-i18n="trustTwoText">Keine Accounts, keine Datenbank</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong data-i18n="trustThreeTitle">Kryptografisch sicher</strong><p data-i18n="trustThreeText">Web Crypto API statt Math.random()</p></div></div></div>
+      <div class="trust-strip"><div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><div><strong data-i18n="trustOneTitle">100% local</strong><p data-i18n="trustOneText">Processed inside your browser</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong data-i18n="trustTwoTitle">No server-side storage</strong><p data-i18n="trustTwoText">No accounts, no database</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong data-i18n="trustThreeTitle">Cryptographically secure</strong><p data-i18n="trustThreeText">Web Crypto API, not Math.random()</p></div></div></div>
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
       <details class="passgen-method">
         <summary>
