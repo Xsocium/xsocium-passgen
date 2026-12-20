@@ -18,7 +18,9 @@ body{display:flex;flex-direction:column}
 .platform-nav .navlinks a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
 .platform-actions{display:flex;align-items:center;gap:10px}
 .platform-nav .parent{font-size:11px;letter-spacing:1px;color:#b9d8c9;white-space:nowrap}
-.platform-actions .lang-toggle{padding:5px 9px}
+.platform-nav .lang-toggle{font:700 12px/1.2 system-ui,sans-serif;padding:5px 8px;min-height:28px;border:1px solid #a7c0b9;border-radius:6px;color:#fffefa;background:transparent;cursor:pointer}
+.platform-nav .lang-toggle:hover{background:#315158}
+.platform-nav .lang-toggle:focus-visible{outline:2px solid #b7dfcb;outline-offset:3px}
 .platform-footer{color:#e0eae4}
 .platform-footer .footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:25px;font-size:12px}
 .platform-footer a{color:#b7dfcb}
