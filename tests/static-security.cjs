@@ -13,7 +13,7 @@ const headers=fs.readFileSync(path.join(root,'dist/_headers'),'utf8');
 for(const directive of ["default-src 'none'","connect-src 'none'","script-src 'self'","frame-ancestors 'none'","form-action 'none'","base-uri 'none'"])assert.ok(headers.includes(directive),directive);
 assert.ok(!headers.includes('unsafe-inline')&&!headers.includes('unsafe-eval'));
 const html=fs.readFileSync(path.join(root,'dist/index.html'),'utf8');
-assert.deepEqual([...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(x=>x[1]),['vendor/qrcode.js','js/password.js','js/app.js?v=english-default']);
+assert.deepEqual([...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(x=>x[1]),['vendor/qrcode.js','js/password.js','js/app.js?v=20261220-randomlab-label']);
 assert.ok(!/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(html));
 assert.ok(!/\son[a-z]+\s*=/i.test(html));
 const nav=html.match(/<nav class="shell platform-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
