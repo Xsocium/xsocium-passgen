@@ -40,6 +40,18 @@ const server=http.createServer((req,res)=>{
     assert.equal(res.status(),200);
     assert.ok((await res.headerValue('content-security-policy')).includes("connect-src 'none'"));
     assert.equal(await page.evaluate(()=>window.isSecureContext),true);
+    const logo=page.locator('.platform-nav .brand-mark');
+    assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0));
+    assert.equal(await page.locator('.platform-nav [aria-current="page"]').textContent(),'PassGen');
+    for(const width of [320,390,1366]){
+      await page.setViewportSize({width,height:844});
+      assert.ok(await page.locator('.platform-nav').evaluate(nav=>nav.scrollWidth<=nav.clientWidth));
+      assert.ok(await page.locator('#language-toggle').isVisible());
+    }
+    await page.locator('#language-toggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    await page.locator('#language-toggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'de');
     const output=page.locator('#password-output');
     const canvas=page.locator('#qr-canvas');
     const blank=()=>canvas.evaluate(c=>!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(Boolean));
