@@ -76,7 +76,8 @@
           <span lang="en">How PassGen works</span>
         </summary>
         <div lang="de">
-          <p>PassGen erzeugt dein Passwort direkt im Browser mit der Web Crypto API. Bei denselben Einstellungen ist jede gültige Zeichenfolge gleich wahrscheinlich. Das Passwort wird nicht an einen Server gesendet.</p>
+          <p>PassGen erzeugt dein Passwort direkt im Browser. Bei denselben Einstellungen ist jede gültige Zeichenfolge gleich wahrscheinlich. Das Passwort wird nicht an einen Server gesendet.</p>
+          <p>Die Web Crypto API ist eine eingebaute Schnittstelle des Browsers für kryptografische Aufgaben. PassGen nutzt davon <code>crypto.getRandomValues()</code>, um schwer vorhersagbare Zufallswerte zu beziehen. Der Browser liefert die Zufallswerte; PassGen wählt daraus Zeichen aus dem eingestellten Zeichensatz. Ist die Funktion nicht verfügbar, erzeugt PassGen kein Passwort, statt auf eine weniger sichere Zufallsquelle auszuweichen.</p>
           <ul>
             <li><strong>Nur Buchstaben:</strong> Groß- und Kleinbuchstaben.</li>
             <li><strong>Buchstaben und Zahlen:</strong> zusätzlich die Ziffern 0 bis 9.</li>
@@ -85,7 +86,8 @@
           <p>Jedes zusätzliche Zeichen vervielfacht die Zahl der möglichen Passwörter. Bei gleicher Länge bietet ein größerer Zeichensatz mehr Möglichkeiten. Die Optionen sind keine Sicherheitsstufen: Wähle eine möglichst große Länge, die der Dienst akzeptiert, und verwende für jedes Konto ein eigenes Passwort.</p>
         </div>
         <div lang="en">
-          <p>PassGen creates your password in your browser using the Web Crypto API. With the same settings, every valid string is equally likely. Your password is not sent to a server.</p>
+          <p>PassGen creates your password in your browser. With the same settings, every valid string is equally likely. Your password is not sent to a server.</p>
+          <p>The Web Crypto API is a built-in browser interface for cryptographic tasks. PassGen uses one part of it, <code>crypto.getRandomValues()</code>, to obtain random values designed to be hard to predict. The browser supplies the randomness; PassGen uses it to pick characters from your chosen set. If the function is unavailable, PassGen refuses to generate a password instead of falling back to a less secure source.</p>
           <ul>
             <li><strong>Letters only:</strong> uppercase and lowercase letters.</li>
             <li><strong>Letters and digits:</strong> adds 0 through 9.</li>
