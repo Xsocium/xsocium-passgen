@@ -85,6 +85,8 @@
           </ul>
           <p>Jedes zusätzliche Zeichen vervielfacht die Zahl der möglichen Passwörter. Bei gleicher Länge bietet ein größerer Zeichensatz mehr Möglichkeiten. Die Optionen sind keine Sicherheitsstufen: Wähle eine möglichst große Länge, die der Dienst akzeptiert, und verwende für jedes Konto ein eigenes Passwort.</p>
           <p>Quelle: <a href="https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues" rel="noreferrer">W3C-Spezifikation zur Web Crypto API: <code>getRandomValues()</code></a>.</p>
+          <p><strong>Wie der QR-Code entsteht.</strong> Wenn du den QR-Code anzeigst, wandelt PassGen das Passwort mit einer lokal eingebundenen Bibliothek in ein Raster aus hellen und dunklen Feldern um. Die Bibliothek ergänzt Fehlerkorrekturdaten, damit der Code auch bei kleinen Beschädigungen lesbar bleiben kann. Dein Browser zeichnet das Raster; beim Download speichert er es als PNG. Es wird nichts an einen QR-Dienst gesendet.</p>
+          <p>Der QR-Code verschlüsselt das Passwort nicht. Wer den Code scannt, kann das Passwort lesen. Behandle den Code und die PNG-Datei daher wie das Passwort selbst.</p>
         </div>
         <div lang="en">
           <p>PassGen creates your password in your browser. With the same settings, every valid string is equally likely. Your password is not sent to a server.</p>
@@ -96,6 +98,8 @@
           </ul>
           <p>Each extra character multiplies the number of possible passwords. At the same length, a larger character set gives you more possibilities. These options are not security ratings: choose a long password the service accepts and use a different one for each account.</p>
           <p>Reference: <a href="https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/#Crypto-method-getRandomValues" rel="noreferrer">W3C Web Crypto API specification: <code>getRandomValues()</code></a>.</p>
+          <p><strong>How the QR code is made.</strong> When you reveal the QR code, PassGen uses a bundled library to turn the password into a grid of light and dark squares. The library adds error-correction data so the code can still be readable after minor damage. Your browser draws the grid and saves it as a PNG if you choose to download it. Nothing is sent to a QR service.</p>
+          <p>The QR code does not encrypt the password. Anyone who scans it can read the password, so treat the code and the PNG file as you would the password itself.</p>
         </div>
       </details>
     </main>
