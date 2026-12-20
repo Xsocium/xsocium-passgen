@@ -6,7 +6,7 @@ A small, privacy-first browser utility. Vanilla HTML, CSS, and JavaScript; no ba
 - Length 16–64 (default 16); three character sets: letters, letters + digits, letters + digits + symbols. Internal legacy option identifiers remain unchanged. Length and character set determine the search space; labels are not strength guarantees.
 - Cryptographically secure Web Crypto random values, unbiased character selection and whole-candidate rejection for uniform sampling over valid strings. No insecure fallback; bounded retries fail closed. Browser generation requires a secure context (HTTPS or a trustworthy localhost development origin).
 - Mask/reveal/copy password; opt-in QR creation and PNG download.
-- German default, English toggle, responsive design and keyboard-accessible controls.
+- English default, German toggle, responsive design and keyboard-accessible controls.
 - Strict `connect-src 'none'` content security policy and exclusively local assets.
 
 ### QR security
