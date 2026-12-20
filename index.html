@@ -70,6 +70,30 @@
 
       <div class="trust-strip"><div class="trust-item"><span class="trust-icon" aria-hidden="true">◈</span><div><strong data-i18n="trustOneTitle">100 % lokal</strong><p data-i18n="trustOneText">Verarbeitung direkt im Browser</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><div><strong data-i18n="trustTwoTitle">Keine serverseitige Speicherung</strong><p data-i18n="trustTwoText">Keine Accounts, keine Datenbank</p></div></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">✦</span><div><strong data-i18n="trustThreeTitle">Kryptografisch sicher</strong><p data-i18n="trustThreeText">Web Crypto API statt Math.random()</p></div></div></div>
       <p id="status" class="status-message" role="status" aria-live="polite"></p>
+      <details class="passgen-method">
+        <summary>
+          <span lang="de">So funktioniert PassGen</span>
+          <span lang="en">How PassGen works</span>
+        </summary>
+        <div lang="de">
+          <p>PassGen erzeugt dein Passwort direkt im Browser mit der Web Crypto API. Bei denselben Einstellungen ist jede gültige Zeichenfolge gleich wahrscheinlich. Das Passwort wird nicht an einen Server gesendet.</p>
+          <ul>
+            <li><strong>Nur Buchstaben:</strong> Groß- und Kleinbuchstaben.</li>
+            <li><strong>Buchstaben und Zahlen:</strong> zusätzlich die Ziffern 0 bis 9.</li>
+            <li><strong>Buchstaben, Zahlen, Symbole:</strong> zusätzlich Sonderzeichen.</li>
+          </ul>
+          <p>Jedes zusätzliche Zeichen vervielfacht die Zahl der möglichen Passwörter. Bei gleicher Länge bietet ein größerer Zeichensatz mehr Möglichkeiten. Die Optionen sind keine Sicherheitsstufen: Wähle eine möglichst große Länge, die der Dienst akzeptiert, und verwende für jedes Konto ein eigenes Passwort.</p>
+        </div>
+        <div lang="en">
+          <p>PassGen creates your password in your browser using the Web Crypto API. With the same settings, every valid string is equally likely. Your password is not sent to a server.</p>
+          <ul>
+            <li><strong>Letters only:</strong> uppercase and lowercase letters.</li>
+            <li><strong>Letters and digits:</strong> adds 0 through 9.</li>
+            <li><strong>Letters, digits, and symbols:</strong> adds special characters.</li>
+          </ul>
+          <p>Each extra character multiplies the number of possible passwords. At the same length, a larger character set gives you more possibilities. These options are not security ratings: choose a long password the service accepts and use a different one for each account.</p>
+        </div>
+      </details>
     </main>
   </div>
   <footer class="platform-footer"><div class="shell footer"><div><strong>RandomLab</strong> <span>· an Xsocium scientific initiative</span></div><a href="https://xsocium.com/" rel="noreferrer">Visit Xsocium ↗</a></div></footer>

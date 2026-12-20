@@ -31,3 +31,12 @@ body{display:flex;flex-direction:column}
   .platform-nav .navlinks a{padding:4px 8px}
   .platform-nav .parent{font-size:10px}
 }
+
+/* Password-generation explainer; follows the existing page language. */
+.passgen-method{margin-top:24px;padding:14px 18px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:14px;line-height:1.55}
+.passgen-method summary{cursor:pointer;font-weight:700;color:var(--teal-dark)}
+.passgen-method summary:focus-visible{outline:3px solid #4fa9a4;outline-offset:3px}
+.passgen-method p{max-width:72ch;margin:12px 0}
+.passgen-method p:last-child{margin-bottom:2px}
+.passgen-method ul{padding-inline-start:20px;margin-block:12px}
+html[lang="de"] .passgen-method [lang="en"],html[lang="en"] .passgen-method [lang="de"]{display:none}

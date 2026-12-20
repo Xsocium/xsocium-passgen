@@ -47,11 +47,23 @@ const server=http.createServer((req,res)=>{
       await page.setViewportSize({width,height:844});
       assert.ok(await page.locator('.platform-nav').evaluate(nav=>nav.scrollWidth<=nav.clientWidth));
       assert.ok(await page.locator('#language-toggle').isVisible());
+      assert.ok(await page.locator('.passgen-method').evaluate(note=>note.scrollWidth<=note.clientWidth));
     }
     await page.locator('#language-toggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    const method=page.locator('.passgen-method');
+    const summary=method.locator('summary');
+    assert.ok(await summary.getByText('How PassGen works',{exact:true}).isVisible());
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await method.locator('div[lang="en"] li:visible').count(),3);
+    assert.equal(await method.locator('div[lang="de"] li:visible').count(),0);
     await page.locator('#language-toggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'de');
+    assert.ok(await summary.getByText('So funktioniert PassGen',{exact:true}).isVisible());
+    assert.equal(await method.locator('div[lang="de"] li:visible').count(),3);
+    assert.equal(await method.locator('div[lang="en"] li:visible').count(),0);
+    await summary.click();
     const output=page.locator('#password-output');
     const canvas=page.locator('#qr-canvas');
     const blank=()=>canvas.evaluate(c=>!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(Boolean));
