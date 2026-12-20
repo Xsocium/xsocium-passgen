@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
     const unexpected=[],errors=[];
     await context.route('**/*',route=>{
       const u=new URL(route.request().url());
-      if(u.origin!==origin||!allowed.has(u.pathname)||route.request().method()!=='GET'||(u.search&&!(u.pathname==='/favicon.svg'&&u.search==='?v=xsocium-20261109'))){unexpected.push('unexpected request');return route.abort();}
+      if(u.origin!==origin||!allowed.has(u.pathname)||route.request().method()!=='GET'||(u.search&&!(u.pathname==='/favicon.svg'&&u.search==='?v=xsocium-20261109')&&!(u.pathname==='/css/style.css'&&u.search==='?v=a97bc312621d'))){unexpected.push('unexpected request');return route.abort();}
       return route.continue();
     });
     page.on('pageerror',()=>errors.push('page error'));
@@ -40,6 +40,10 @@ const server=http.createServer((req,res)=>{
     assert.equal(res.status(),200);
     assert.ok((await res.headerValue('content-security-policy')).includes("connect-src 'none'"));
     assert.equal(await page.evaluate(()=>window.isSecureContext),true);
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'),'css/style.css?v=a97bc312621d');
+    for(const selector of ['.platform-header','.platform-footer']){
+      assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 46, 51)');
+    }
     const logo=page.locator('.platform-nav .brand-mark');
     assert.ok(await logo.evaluate(img=>img.complete&&img.naturalWidth>0));
     assert.equal(await page.locator('.platform-nav [aria-current="page"]').textContent(),'PassGen');
